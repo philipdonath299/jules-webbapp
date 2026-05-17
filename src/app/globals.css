@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ios-blue: #007AFF;
+  --color-ios-green: #34C759;
+  --color-ios-red: #FF3B30;
+  --color-ios-orange: #FF9500;
+  --color-ios-yellow: #FFCC00;
+  --color-ios-pink: #FF2D55;
+  --color-ios-purple: #AF52DE;
+  --color-ios-indigo: #5856D6;
+  --color-ios-teal: #5AC8FA;
+
+  --color-ios-gray: #8E8E93;
+  --color-ios-gray-2: #AEAEB2;
+  --color-ios-gray-3: #C7C7CC;
+  --color-ios-gray-4: #D1D1D6;
+  --color-ios-gray-5: #E5E5EA;
+  --color-ios-gray-6: #F2F2F7;
+
+  --color-ios-bg-light: #F2F2F7;
+  --color-ios-bg-dark: #000000;
+
+  --color-ios-card-light: #FFFFFF;
+  --color-ios-card-dark: #1C1C1E;
+
+  --radius-ios-card: 20px;
+  --radius-ios-button: 12px;
+}
+
+:root {
+  --background: #F2F2F7;
+  --foreground: #000000;
+  --card: #FFFFFF;
+  --card-foreground: #000000;
+  --ios-blur: rgba(255, 255, 255, 0.7);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #000000;
+    --foreground: #FFFFFF;
+    --card: #1C1C1E;
+    --card-foreground: #FFFFFF;
+    --ios-blur: rgba(28, 28, 30, 0.7);
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glass {
+  background: var(--ios-blur);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* iOS Spring Animations emulation */
+.ios-spring {
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Safe area padding */
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Hide scrollbars but allow scrolling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
